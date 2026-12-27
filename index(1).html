@@ -1,0 +1,19 @@
+<!doctype html><html lang="de"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"></head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quartierplan Drückjagd 2027</title><style>body{font:16px system-ui;margin:0;background:#f2f5ef;color:#203b2c}header{background:#245039;color:white;padding:22px}main{max-width:650px;margin:auto;padding:16px}input{width:100%;box-sizing:border-box;padding:15px;font-size:17px;border-radius:10px;border:1px solid #aaa}details{background:white;border-radius:12px;margin:12px 0;padding:15px;box-shadow:0 2px 7px #0001}summary{cursor:pointer;font-weight:bold}small{display:block;font-weight:normal;color:#566a5e;margin-top:5px}a{color:#17633c;display:inline-block;padding:8px 0}p{line-height:1.5}</style><header><h2>🌲 Quartierplan · Drückjagd Drehna</h2>8. bis 11. Januar 2027 · Fürstlich Drehna</header><main><input id="q" placeholder="🔎 Name oder Unterkunft suchen" aria-label="Suche"><div id="cards"></div><p><small>Stand: aktualisierter Quartierplan. Die Jahreszahl 2027 wurde vom Veranstalter bestätigt.</small></p></main><script>
+const base='https://www.holidaycheck.de/hi/gasthof-zum-hirsch/b6a7ca80-497e-331f-8f1f-56f2ae15f5ec';
+const rows=[
+['An der Alten Mühle','FeWo (Pilz)','Do','Moritz Winter, Linda','015208386568','Hr. Fischer','https://www.kleinanzeigen.de/s-anzeige/ferienwohnung-in-fuerstlich-drehna-naehe-spreewald/2714891327-275-17854'],
+['Windmühlenberg','FeWo (Fischer)','Do','Thomas Galda, Dirk Tietge, Stefan Lemmen','017621899275','Hr. Pilz','https://fewo-windmuehlenberg.de/'],
+['Alte Schule','Zimmer Ost','Do','Iris Kocherscheidt','03532438738','Fr. Schenker','https://alteschule-fuerstlichdrehna.de/'],
+['Alte Schule','Zimmer West','Fr','Karin Fleischer, Erhard Vogt','03532438738','Fr. Schenker','https://alteschule-fuerstlichdrehna.de/'],
+['Forsthaus','Gästezimmer','Do','Friedrich Vogt','01706302936','Christian','https://katestravelexperience.eu/am-lindenplatz-crinitz-germany'],
+['Forsthaus','Wohnung DG','Mi','Dirk Dreisbach, Thorsten Weber, Arno Dienenthal','01706302936','Christian',''],
+['Alte Gärtnerei','FeWo Wätjen','Do','Hans Müller, Marie Müller, Stefan','01601501994','Hr. Binde','https://www.booking.com/hotel/de/gartnereihaus-in-furstlich-drehna-spreewald.de.html#RD1441719201'],
+['Alte Gärtnerei','FeWo Minkwitz','Do','Clara, Marc','01601501994','Hr. Binde','https://www.booking.com/hotel/de/gartnereihaus-in-furstlich-drehna-spreewald.de.html#RD1441719202'],
+['Hirsch','DZ','Fr','Heiner Nöll, Volker','01706302936','Christian',base],
+['Hirsch','DZ','Do','Alex Heynen, Sandy Kirchoff','01706302936','Christian',base],
+['Hirsch','DZ','','Noch keine Gäste eingetragen','01706302936','Christian',base],
+['Hirsch','EZ','Fr','Michael Heinrich','01706302936','Christian',base]
+];
+const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function draw(){const q=document.getElementById('q').value.toLocaleLowerCase('de');const result=rows.map((r,i)=>({r,i})).filter(({r})=>r.join(' ').toLocaleLowerCase('de').includes(q));document.getElementById('cards').innerHTML=result.map(({r,i})=>`<details ${q?'open':''}><summary>${i+1}. ${escape(r[0])}<small>${escape(r[1])} · ${escape(r[3])}</small></summary><p><b>Anreise:</b> ${escape(({Mi:'Mittwoch',Do:'Donnerstag',Fr:'Freitag'})[r[2]]||'Nicht angegeben')}<br><b>Gäste:</b> ${escape(r[3])}<br><b>Kontakt:</b> ${escape(r[5])}<br>📞 <a href="tel:${r[4]}">${escape(r[4])} anrufen</a>${r[6]?`<br>🔗 <a href="${escape(r[6])}" target="_blank" rel="noopener">Unterkunft öffnen ↗</a>`:''}</p></details>`).join('')||'<p>Keine Treffer.</p>'}document.getElementById('q').addEventListener('input',draw);draw();
+</script></html>
